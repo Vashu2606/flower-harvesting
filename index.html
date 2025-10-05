@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BloomCraft - Flower Harvesting</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80") no-repeat center center/cover;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(8px);
+    }
+    header h1 {
+      font-size: 3rem;
+      color: #6a0572;
+    }
+    header p {
+      font-size: 1.2rem;
+      color: #333;
+    }
+
+    nav {
+      margin-top: 1rem;
+    }
+    nav a {
+      text-decoration: none;
+      margin: 0 1rem;
+      font-weight: bold;
+      color: #6a0572;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: #ff8fab;
+    }
+
+    section {
+      padding: 4rem 2rem;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.7);
+      margin: 2rem auto;
+      border-radius: 20px;
+      width: 85%;
+      backdrop-filter: blur(8px);
+    }
+
+    h2 {
+      font-size: 2rem;
+      color: #6a0572;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      margin-bottom: 2rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.7);
+      margin-top: 2rem;
+      color: #6a0572;
+    }
+
+    /* Flower Shower Animation */
+    .flower {
+      position: fixed;
+      top: -50px;
+      font-size: 24px;
+      animation: fall linear forwards;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌸 BloomCraft</h1>
+    <p>Your guide to growing and harvesting beautiful flowers</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#methods">Methods</a>
+      <a href="#harvest">Harvest</a>
+    </nav>
+  </header>
+
+  <section id="about">
+    <h2>About BloomCraft</h2>
+    <p>BloomCraft helps you learn different ways of growing flowers, planning harvests, and enjoying floral beauty with interactive guides and visuals.</p>
+  </section>
+
+  <section id="gallery">
+    <h2>Flower Gallery</h2>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Roses">
+      <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sunflower">
+      <img src="https://images.unsplash.com/photo-1468327768560-75b778cbb551?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tulips">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Peonies">
+      <img src="https://images.unsplash.com/photo-1505483531331-251c9b3f6979?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lavender">
+    </div>
+  </section>
+
+  <section id="methods">
+    <h2>Growing Methods</h2>
+    <p>Different methods like seed sowing, cuttings, hydroponics, and even tissue culture can be used for growing flowers effectively.</p>
+  </section>
+
+  <section id="harvest">
+    <h2>Harvesting Flowers</h2>
+    <p>Learn the best time and way to harvest flowers so they last longer and stay vibrant.</p>
+  </section>
+
+  <footer>
+    <p>🌸 BloomCraft © 2025 | Made with Love for Nature 🌸</p>
+  </footer>
+
+  <script>
+    // Flower shower effect
+    function createFlower() {
+      const flower = document.createElement('div');
+      flower.classList.add('flower');
+      flower.innerHTML = '🌸';
+      flower.style.left = Math.random() * window.innerWidth + 'px';
+      flower.style.animationDuration = (3 + Math.random() * 5) + 's';
+      document.body.appendChild(flower);
+
+      setTimeout(() => {
+        flower.remove();
+      }, 8000);
+    }
+
+    setInterval(createFlower, 300);
+  </script>
+</body>
+</html>
